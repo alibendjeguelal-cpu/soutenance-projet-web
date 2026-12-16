@@ -1,4 +1,3 @@
-
 <?php
 
 require_once __DIR__ . '/fonctions.php';
@@ -42,8 +41,9 @@ require __DIR__ . '/fragments/header.php';
 
             <p><?= $unQuiz['questions'] ?> questions</p>
 
-            <a href="quiz.php?id=<?= echapper($unQuiz['id']) ?>">
-                Commencer le quiz
+            <?php $pageQuiz = $unQuiz['id'] === 'capitales-intermediaire' ? 'quizz2.php' : 'quizz1.php'; ?>
+            <a href="<?= echapper($pageQuiz) ?>?id=<?= echapper($unQuiz['id']) ?>">
+                Commencer ce quiz
             </a>
         </li>
 
