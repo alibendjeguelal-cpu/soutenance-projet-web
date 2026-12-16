@@ -2,14 +2,30 @@
 
 require_once __DIR__ . '/fonctions.php';
 
-$bonnesReponses = [
-    1 => 2,
-    2 => 0,
-    3 => 3,
-    4 => 1,
-    5 => 2
+$quizId = $_POST['quiz_id'] ?? null;
+$reponsesParQuiz = [
+    'capitales-facile' => [
+        1 => 2,
+        2 => 0,
+        3 => 3,
+        4 => 1,
+        5 => 2
+    ],
+    'capitales-intermediaire' => [
+        1 => 0,
+        2 => 1,
+        3 => 2,
+        4 => 2,
+        5 => 3
+    ]
 ];
 
+if (!isset($reponsesParQuiz[$quizId])) {
+    header('Location: index.php');
+    exit;
+}
+
+$bonnesReponses = $reponsesParQuiz[$quizId];
 $score = 0;
 $nombreQuestions = count($bonnesReponses);
 
