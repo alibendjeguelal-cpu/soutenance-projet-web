@@ -1,1 +1,111 @@
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: lavender;
+  color: midnightblue;
+}
 
+header {
+  background-color: royalblue;
+  color: white;
+  padding: 16px 24px;
+}
+
+header h1 {
+  margin: 0 0 10px 0;
+  color: gold;
+}
+
+nav a {
+  display: inline-block;
+  color: white;
+  background-color: blueviolet;
+  text-decoration: none;
+  padding: 8px 14px;
+  margin-right: 8px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  background-color: orange;
+  color: white;
+}
+
+/* Zone principale */
+main {
+  max-width: 850px;
+  margin: 24px auto;
+  padding: 20px;
+  background-color: white;
+  border-radius: 8px;
+  border: 2px solid cornflowerblue;
+}
+
+h2 {
+  color: rebeccapurple;
+  border-bottom: 2px solid gold;
+  padding-bottom: 6px;
+}
+
+h3 {
+  color: royalblue;
+  margin-top: 0;
+}
+
+p {
+  line-height: 1.5;
+}
+
+ul {
+  list-style-type: none;
+  padding-left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+li {
+  flex: 1;
+  min-width: 260px;
+  background-color: ghostwhite;
+  border: 1px solid plum;
+  border-left: 6px solid royalblue;
+  border-radius: 6px;
+  padding: 16px;
+}
+
+li:nth-child(even) {
+  background-color: lightyellow;
+  border-color: gold;
+  border-left-color: blueviolet;
+}
+
+a {
+  color: royalblue;
+  font-weight: bold;
+}
+
+li a {
+  display: inline-block;
+  background-color: orange;
+  color: white;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  margin-top: 6px;
+}
+
+li a:hover {
+  background-color: gold;
+  color: midnightblue;
+}
+
+footer {
+  background-color: midnightblue;
+  color: white;
+  text-align: center;
+  padding: 14px;
+  margin-top: 30px;
+  border-top: 4px solid orange;
+}
