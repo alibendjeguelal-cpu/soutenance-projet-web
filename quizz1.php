@@ -71,6 +71,16 @@ $quiz = [
 
     ]
 ];
+// AJOUT : si ce n'est pas le quiz facile, on va chercher le quiz créé
+if ($quizId !== 'capitales-facile') {
+    $quizCrees = lireQuizCrees();
+
+    if (!is_string($quizId) || !isset($quizCrees[$quizId])) {
+        header('Location: index.php');
+        exit;
+    }
+    $quiz = $quizCrees[$quizId];
+}
 
 require __DIR__ . '/fragments/header.php';
 ?>
@@ -78,6 +88,7 @@ require __DIR__ . '/fragments/header.php';
 <p><?= echapper($quiz['description']) ?></p>
 
 <form method="post" action="correction.php">
+    <input type="hidden" name="quiz_id" value="<?= echapper($quiz['id']) ?>">
     <?php foreach ($quiz['questions'] as $question): ?>
         <fieldset>
             <legend><?= echapper($question['libelle']) ?></legend>
