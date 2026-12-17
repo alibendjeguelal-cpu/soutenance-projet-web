@@ -20,7 +20,14 @@ $reponsesParQuiz = [
     ]
 ];
 
-if (!isset($reponsesParQuiz[$quizId])) {
+// AJOUT : on ajoute les bonnes réponses des quiz créés
+foreach (lireQuizCrees() as $quizCree) {
+    foreach ($quizCree['questions'] as $question) {
+        $reponsesParQuiz[$quizCree['id']][$question['id']] = $question['bonneReponse'];
+    }
+}
+
+if (!is_string($quizId) || !isset($reponsesParQuiz[$quizId])) {
     header('Location: index.php');
     exit;
 }
