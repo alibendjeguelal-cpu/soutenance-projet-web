@@ -77,7 +77,7 @@ require __DIR__ . '/fragments/header.php';
 <p><?= echapper($quiz['description']) ?></p>
 
 <form method="post" action="correction.php">
-    <input type="hidden" name="quiz_id" value="<?= echapper($quiz['id']) ?>">
+    <input type="hidden" name="quiz_id" value="capitales-intermediaire">
     <?php foreach ($quiz['questions'] as $question): ?>
         <fieldset>
             <legend><?= echapper($question['libelle']) ?></legend>
