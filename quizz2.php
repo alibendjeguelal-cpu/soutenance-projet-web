@@ -1,3 +1,4 @@
+
 <?php
 include_once __DIR__ . '/fonctions.php';
 
@@ -77,7 +78,7 @@ require __DIR__ . '/fragments/header.php';
 <p><?= echapper($quiz['description']) ?></p>
 
 <form method="post" action="correction.php">
-    <input type="hidden" name="quiz_id" value="capitales-intermediaire">
+    <input type="hidden" name="quiz_id" value="<?= echapper($quiz['id']) ?>">
     <?php foreach ($quiz['questions'] as $question): ?>
         <fieldset>
             <legend><?= echapper($question['libelle']) ?></legend>
@@ -93,4 +94,3 @@ require __DIR__ . '/fragments/header.php';
 </form>
 
 <?php require __DIR__ . '/fragments/footer.php'; ?>
-
