@@ -7,15 +7,14 @@ function echapper($texte)
 
 require_once __DIR__ . '/config.php';
 
-// LIRE : renvoie tous les quiz créés avec le formulaire
 function lireQuizCrees()
 {
     if (!file_exists(FICHIER_QUIZ)) {
-        return [];                               // aucun quiz créé pour l'instant
+        return [];                              
     }
 
-    $texte = file_get_contents(FICHIER_QUIZ);    // 1. on lit le texte
-    $liste = json_decode($texte, true);          // 2. texte -> tableau PHP
+    $texte = file_get_contents(FICHIER_QUIZ);    
+    $liste = json_decode($texte, true);          
 
     if (!is_array($liste)) {
         exit('Erreur : le fichier quiz.json est abîmé.');
@@ -23,25 +22,25 @@ function lireQuizCrees()
     return $liste;
 }
 
-// ÉCRIRE : ajoute un quiz et renvoie son identifiant (ou false si ça échoue)
+
 function enregistrerQuiz($quiz)
 {
     if (!is_dir(DOSSIER_DATA) && !mkdir(DOSSIER_DATA)) {
         return false;
     }
 
-    $liste = lireQuizCrees();                    // 1. on lit les anciens
+    $liste = lireQuizCrees();                    
 
-    $id = uniqid('quiz_');                       // 2. on crée un identifiant
+    $id = uniqid('quiz_');                       
     $quiz['id'] = $id;
-    $liste[$id] = $quiz;                         // 3. on ajoute le nouveau
+    $liste[$id] = $quiz;                        
 
-    $texte = json_encode($liste, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE); // 4. tableau -> texte
+    $texte = json_encode($liste, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE); 
     if ($texte === false) {
         return false;
     }
 
-    if (file_put_contents(FICHIER_QUIZ, $texte) === false) {  // 5. on écrit
+    if (file_put_contents(FICHIER_QUIZ, $texte) === false) {  
         return false;
     }
     return $id;
