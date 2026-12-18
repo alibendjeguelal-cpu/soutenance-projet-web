@@ -1,3 +1,4 @@
+
 <?php
 
 require_once __DIR__ . '/fonctions.php';
@@ -16,16 +17,6 @@ $quiz = [
         'questions' => 5
     ]
 ];
-
-// AJOUT : on met les quiz créés à la suite de tes 2 quiz
-foreach (lireQuizCrees() as $quizCree) {
-    $quiz[] = [
-        'id' => $quizCree['id'],
-        'titre' => $quizCree['titre'],
-        'description' => $quizCree['description'],
-        'questions' => count($quizCree['questions'])
-    ];
-}
 
 require __DIR__ . '/fragments/header.php';
 
