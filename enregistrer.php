@@ -1,6 +1,5 @@
 <?php
-// Ce fichier reçoit le formulaire, le vérifie et l'enregistre.
-// Il est appelé par creer.php avec require.
+
 require_once __DIR__ . '/fonctions.php';
 
 $erreurs = [];
@@ -11,11 +10,9 @@ $lien = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    // A. RÉCUPÉRER
     $titre = trim($_POST['titre'] ?? '');
     $description = trim($_POST['description'] ?? '');
 
-    // B. VÉRIFIER
     if ($titre === '') {
         $erreurs[] = 'Le titre est obligatoire.';
     }
@@ -23,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erreurs[] = 'La description est obligatoire.';
     }
 
-    for ($i = 0; $i < 5; $i++) {          // $i = la question
+    for ($i = 0; $i < 5; $i++) {          
         $numero = $i + 1;
         $libelle = trim($_POST['libelle'][$i] ?? '');
         $bonne = $_POST['bonne'][$i] ?? '';
@@ -33,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $erreurs[] = "Question $numero : l'énoncé est obligatoire.";
         }
 
-        for ($j = 0; $j < 3; $j++) {      // $j = le choix
+        for ($j = 0; $j < 3; $j++) {      
             $reponses[$j] = trim($_POST['choix'][$i][$j] ?? '');
             if ($reponses[$j] === '') {
                 $erreurs[] = "Question $numero : le choix " . ($j + 1) . " est obligatoire.";
@@ -44,7 +41,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $erreurs[] = "Question $numero : sélectionne la bonne réponse parmi les 3 choix.";
         }
 
-        // C. RANGER dans un tableau, comme dans quizz1.php
         $questions[$i] = [
             'id' => $numero,
             'libelle' => $libelle,
@@ -52,12 +48,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'bonneReponse' => $bonne
         ];
     }
-
-    // D. ENREGISTRER s'il n'y a aucune erreur
+   
     if (count($erreurs) === 0) {
         $aEnregistrer = $questions;
         for ($i = 0; $i < 5; $i++) {
-            // "2" (texte) devient 2 (nombre), comme dans tes quiz
+
             $aEnregistrer[$i]['bonneReponse'] = (int) $aEnregistrer[$i]['bonneReponse'];
         }
 
