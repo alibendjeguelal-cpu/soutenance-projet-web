@@ -9,7 +9,6 @@ if ($quizId === 'capitales-facile') {
 } elseif ($quizId === 'capitales-intermediaire') {
     header('Location: quizz2.php?id=capitales-intermediaire');
 } elseif (is_string($quizId) && isset(lireQuizCrees()[$quizId])) {
-    // AJOUT : un quiz créé s'affiche avec quizz1.php
     header('Location: quizz1.php?id=' . urlencode($quizId));
 } else {
     header('Location: index.php');
